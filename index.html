@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Metadata -->
+  <title>Innovation Intelligence Agency — Knowledge Hub</title>
+  <meta name="description" content="Innovation Intelligence Agency knowledge hub with embedded dossiers, codex entries, and threat memoranda." />
+  <meta name="keywords" content="Innovation Intelligence Agency, Innovation Inc, Pinewood Builders, IIA Master Codex, intelligence, dossiers" />
+  <meta name="author" content="Innovation Intelligence Agency" />
+  <link rel="canonical" href="https://innovationintelligence.agency/" />
+
+  <!-- OpenGraph -->
+  <meta property="og:title" content="Innovation Intelligence Agency — Knowledge Hub" />
+  <meta property="og:description" content="Browse in-universe IIA dossiers, codex entries, and strategic memoranda via a built-in database." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://innovationintelligence.agency/" />
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f5f6f8;
+      color: #222;
+    }
+    header {
+      background: #ffffff;
+      border-bottom: 1px solid #cdd3d8;
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 1.6rem;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      min-height: calc(100vh - 70px);
+    }
+    .sidebar {
+      background: #e8ecf0;
+      border-right: 1px solid #cdd3d8;
+      padding: 1rem;
+      overflow-y: auto;
+    }
+    .sidebar h2 {
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+    }
+    .sidebar a {
+      display: block;
+      padding: 0.3rem 0;
+      color: #003366;
+      text-decoration: none;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .sidebar a:hover {
+      text-decoration: underline;
+    }
+    .db-section-title {
+      margin-top: 1rem;
+      font-weight: bold;
+      font-size: 0.95rem;
+    }
+    main {
+      padding: 1.5rem;
+      overflow-y: auto;
+    }
+    .section {
+      margin-bottom: 2rem;
+    }
+    .section h2 {
+      font-size: 1.4rem;
+      margin-bottom: 0.5rem;
+      border-bottom: 2px solid #003366;
+      padding-bottom: 0.3rem;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid #cdd3d8;
+      border-radius: 6px;
+      padding: 1rem;
+    }
+    #db-title {
+      font-size: 1.2rem;
+      margin-bottom: 0.3rem;
+    }
+    #db-meta {
+      font-size: 0.85rem;
+      color: #555;
+      margin-bottom: 0.8rem;
+    }
+    #db-content {
+      font-size: 0.95rem;
+      line-height: 1.5;
+      white-space: pre-wrap;
+    }
+    footer {
+      text-align: center;
+      padding: 1rem;
+      background: #e8ecf0;
+      border-top: 1px solid #cdd3d8;
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Innovation Intelligence Agency — Knowledge Hub</h1>
+
+    <!-- Search bar -->
+    <input 
+      id="searchBox" 
+      type="text" 
+      placeholder="Search IIA Database & Innovation Inc Wiki…" 
+      style="flex:1; max-width:350px; padding:0.5rem; border:1px solid #ccc; border-radius:6px;"
+      onkeydown="if(event.key==='Enter') runSearch()"
+    />
+    <button onclick="runSearch()" style="padding:0.5rem 1rem; margin-left:0.5rem;">
+      Search
+    </button>
+  </header>
+
+  <div class="layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <h2>Navigation</h2>
+      <a onclick="showWelcome()">Main Page</a>
+      <a onclick="showSection('mostVisited')">Most Visited Articles</a>
+      <a onclick="showSection('categories')">Explore Categories</a>
+      <a onclick="showSection('guides')">Guides</a>
+
+      <div class="db-section-title">IIA Database</div>
+      <a onclick="loadEntry('tnm_pb')">Threat-Neutrality Memorandum: Pinewood Builders</a>
+      <a onclick="loadEntry('dossier_pb')">Strategic Dossier: Pinewood Builders</a>
+      <a onclick="loadEntry('master_codex')">IIA Master Codex</a>
+      <a onclick="loadEntry('briefing_packet')">IIA Five-Document Briefing Packet</a>
+      <a onclick="loadEntry('expanded_dossier')">IIA Combined Expanded Dossier (Sections 1–10)</a>
+      <a onclick="loadEntry('expanded_compendium')">IIA Expanded Universe Compendium</a>
+
+      <h2>External Link</h2>
+      <a href="https://innovationinc.miraheze.org/wiki/Main_Page" target="_blank">
+        Innovation Inc. Official Wiki →
+      </a>
+    </aside>
+
+    <!-- Main Content -->
+    <main>
+      <div id="static-content">
+        <div class="section">
+          <h2>Welcome</h2>
+          <div class="card">
+            <p>
+              The Innovation Intelligence Agency knowledge hub is under active development.
+              This platform provides structured intelligence, strategic insights, and verified information.
+            </p>
+          </div>
+        </div>
+
+        <div class="section" id="mostVisited">
+          <h2>Most Visited Articles</h2>
+          <div class="card">
+            <ul>
+              <li>Innovation Intelligence Agency</li>
+              <li>Innovation Security</li>
+              <li>Pinewood Builders</li>
+              <li>Innovation Labs</li>
+              <li>Innovation Arctic Base</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="section" id="categories">
+          <h2>Explore Categories</h2>
+          <div class="card">
+            <ul>
+              <li>Category: Intelligence Doctrine</li>
+              <li>Category: Rival Corporations</li>
+              <li>Category: Black-Budget Programs</li>
+              <li>Category: Facilities & Sites</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="section" id="guides">
+          <h2>Guides</h2>
+          <div class="card">
+            <ul>
+              <li>How to Join the Innovation Intelligence Agency</li>
+              <li>Understanding Threat-Neutrality Designations</li>
+              <li>Reading an IIA Strategic Dossier</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Database viewer -->
+      <div id="db-view" style="display:none;">
+        <div class="section">
+          <h2>IIA Document Viewer</h2>
+          <div class="card">
+            <div id="db-title"></div>
+            <div id="db-meta"></div>
+            <div id="db-content"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search results viewer -->
+      <div id="search-results" style="display:none;">
+        <div class="section">
+          <h2>Search Results</h2>
+          <div class="card">
+            <div id="search-output"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <footer>
+    © <span id="year"></span> Innovation Intelligence Agency — All Rights Reserved.
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Built-in database (summaries of your PDFs)
+    const iiaDatabase = {
+      tnm_pb: {
+        title: "IIA Threat-Neutrality Memorandum: Pinewood Builders",
+        meta: "Classification: IS-4 · Originating Office: Directorate of Stability Assessment (DSA) · Ref: IIA-TNM-PB/04-A",
+        content: `
+PB is a market rival, not a hostile entity.
+PB's rivalry with Innovation Inc is economic, infrastructural, and strategic, not adversarial or malicious.
+
+Assessment Basis:
+- Predictable deployment cycles
+- Transparent regional development initiatives
+- Stable long-term planning models
+- No evidence of anomalous research or destabilizing technologies
+
+Final Determination:
+Pinewood Builders remains officially designated as a Threat-Neutral Entity.
+        `
+      },
+      dossier_pb: {
+        title: "Innovation Intelligence Agency: Pinewood Builders Strategic Dossier",
+        meta: "Classification: INTERNAL - LEVEL 4 CLEARANCE",
+        content: `
+Pinewood Builders (PB) is the primary industrial and infrastructural rival to Innovation Inc.
+PB is competitive, resource-heavy, and strategically influential across construction, logistics, and materials science.
+
+Capabilities:
+- Modular construction systems
+- Proprietary materials (RPC, MLTA, ASR)
+- Autonomous freight convoys
+        `
+      },
+      master_codex: {
+        title: "IIA Master Codex",
+        meta: "Classification: IIA/IS-PRIME",
+        content: `
+The IIA operates under the Innovation Stability Mandate (ISM-01):
+- Innovation must remain stable.
+- Threats must be identified before they evolve.
+- Intelligence must be proactive.
+
+Directorates:
+- DIO
+- DAS
+- DII
+- DTI
+- DERD
+        `
+      },
+      briefing_packet: {
+        title: "IIA Five-Document Briefing Packet",
+        meta: "Classification Level: IIA/IS-PRIME",
+        content: `
+Includes:
+- Foundational Overview
+- Internal Structure
+- Operational Protocols
+- Threat Taxonomy
+- Strategic Future Plans
+        `
+      },
+      expanded_dossier: {
+        title: "IIA Combined Expanded Dossier (Sections 1–10)",
+        meta: "Complete Expanded Dossier",
+        content: `
+Covers:
+- Executive Overview
+- Founding History
+- Organizational Structure
+- Threat Classification
+- Known Incidents
+- Innovation Inc Oversight
+        `
+      },
+      expanded_compendium: {
+        title: "IIA Expanded Universe Compendium",
+        meta: "Unified Expansion Packet",
+        content: `
+Includes:
+- Personnel Roster
+- Innovation Security Doctrine
+- Black-Budget Programs
+- Facility Atlas
+- Strategic Integration Brief
+        `
+      }
+    };
+
+    function showWelcome() {
+      document.getElementById("db-view").style.display = "none";
+      document.getElementById("search-results").style.display = "none";
+      document.getElementById("static-content").style.display = "block";
+    }
+
+    function showSection(id) {
+      showWelcome();
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: "smooth" });
+    }
+
+    function loadEntry(key) {
+      const entry = iiaDatabase[key];
+      if (!entry) return;
+      document.getElementById("static-content").style.display = "none";
+      document.getElementById("search-results").style.display = "none";
+      document.getElementById("db-view").style.display = "block";
+      document.getElementById("db-title").textContent = entry.title;
+      document.getElementById("db-meta").textContent = entry.meta;
+      document.getElementById("db-content").textContent = entry.content;
+    }
+
+    async function runSearch() {
+      const query = document.getElementById("searchBox").value.trim();
+      if (!query) return;
+
+      document.getElementById("static-content").style.display = "none";
+      document.getElementById("db-view").style.display = "none";
+      document.getElementById("search-results").style.display = "block";
+
+      const output = document.getElementById("search-output");
+      output.innerHTML = `<p>Searching for: <strong>${query}</strong>…</p>`;
+
+      // Local search
+      const localMatches = [];
+      for (const key in iiaDatabase) {
+        const entry = iiaDatabase[key];
+        if (
+          entry.title.toLowerCase().includes(query.toLowerCase()) ||
+          entry.content.toLowerCase().includes(query.toLowerCase())
+        ) {
+          localMatches.push(entry);
+        }
+      }
+
+      let localHTML = "";
+      if (localMatches.length > 0) {
+        localHTML += `<h3>IIA Database Matches (${localMatches.length})</h3><ul>`;
+        localMatches.forEach(e => {
+          localHTML += `
+            <li>
+              <a onclick="loadEntry('${Object.keys(iiaDatabase).find(k => iiaDatabase[k] === e)}')">
+                ${e.title}
+              </a>
+            </li>`;
+        });
+        localHTML += "</ul>";
+      } else {
+        localHTML += "<p>No local IIA database matches found.</p>";
+      }
+
+      // Wiki search
+      const wikiURL =
+        "https://innovationinc.miraheze.org/w/api.php?action=query&list=search&srsearch=" +
+        encodeURIComponent(query) +
+        "&format=json&origin=*";
+
+      let wikiHTML = "";
+
+      try {
+        const response = await fetch(wikiURL);
+        const data = await response.json();
+
+        const results = data.query.search;
+
+        if (results.length > 0) {
+          wikiHTML += `<h3>Innovation Inc Wiki Matches (${results.length})</h3><ul>`;
+          results.forEach(r => {
+            wikiHTML += `
+              <li>
+                <a href="https://innovationinc.miraheze.org/wiki/${encodeURIComponent(r.title)}" target="_blank">
+                  ${r.title}
+                </a>
+                <br>
+                <small>${r.snippet.replace(/<\/?[^>]+(>|$)/g, "")}</small>
+              </li>`;
+          });
+          wikiHTML += "</ul>";
+        } else {
+          wikiHTML += "<p>No wiki matches found.</p>";
+        }
+      } catch (err) {
+        wikiHTML += "<p>Error contacting Miraheze Wiki API.</p>";
+      }
+
+      output.innerHTML = localHTML + "<hr>" + wikiHTML;
+    }
+  </script>
+</body>
+</html>
